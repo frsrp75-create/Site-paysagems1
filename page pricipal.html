@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Société Paysage MS – Élagage & Abattage</title>
+  <meta name="description" content="Paysage MS : élagage, abattage, entretien d'espaces verts. Devis gratuit. Intervention 24h/24.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+    /*-- style contact --*/
+    /* ===== CTA MODERNE CONTACT ===== */
+.cta-modern {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta-modern h2 {
+  color: #fff;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.cta-subtitle {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto 45px;
+  color: #e0e0e0;
+}
+
+.cta-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cta-card {
+  background: #ffffff;
+  color: #333;
+  border-radius: 18px;
+  padding: 35px 25px;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+}
+
+.cta-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.cta-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.cta-card p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.cta-action {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Couleurs par type */
+.cta-card.phone .cta-action {
+  background: #d32f2f;
+  color: #fff;
+}
+
+.cta-card.mail .cta-action {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.cta-card.avis .cta-action {
+  background: #fbc02d;
+  color: #333;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .cta-modern {
+    padding: 60px 15px;
+  }
+
+  .cta-modern h2 {
+    font-size: 28px;
+  }
+
+  .cta-subtitle {
+    font-size: 16px;
+  }
+}
+
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    /* ===== BANDEAU URGENCE GLOBAL ===== */
+    .urgence-bar {
+      background: #d32f2f;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url("file:///C:/Users/paysa/OneDrive/Images/E027F3B3-C0B8-4FE3-A227-2D256B7B8912.png");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    header h1 { font-size: 42px; margin-bottom: 10px; }
+    header p { font-size: 20px; }
+
+    section { padding: 50px 0; }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    
+/* ===== BADGES PHOTOS ===== */
+.photo-card {
+  position: relative;
+}
+
+.photo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Couleurs par type */
+.photo-badge.abattage {
+  background: #d32f2f;
+}
+
+.photo-badge.demontage {
+  background: #2e7d32;
+}
+
+.photo-badge.retention {
+  background: #1976d2;
+}
+
+.photo-badge.espaces {
+  background: #558b2f;
+}
+/* ===== PHOTOS INTERVENTIONS ===== */
+.photos-subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  max-width: 750px;
+  margin: 0 auto 40px;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* BADGE */
+.photo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0,0,0,0.65);
+  z-index: 2;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .photo-card img {
+    height: 180px;
+  }
+
+  .photos-subtitle {
+    font-size: 16px;
+  }
+}
+
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* MOBILE : encore plus compact */
+@media (max-width: 768px) {
+  .photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ===== LIGHTBOX BONUS ===== */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 18px;
+}
+#lightbox.show { display: flex; }
+
+.lb-content {
+  max-width: min(1200px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#lightbox-img {
+  max-width: 100%;
+  max-height: 88vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.55);
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+#lightbox.show #lightbox-img {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.lb-close, .lb-prev, .lb-next {
+  position: absolute;
+  border: 0;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.lb-close {
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+.lb-prev, .lb-next {
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+}
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+
+@media (max-width: 768px) {
+  .photo-card img { height: 180px; }
+  .photos-subtitle { font-size: 16px; }
+  .lb-prev, .lb-next { bottom: 18px; top: auto; }
+}
+/* ===== BADGES COULEUR PHOTOS ===== */
+.photo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.photo-badge.abattage {
+  background: #d32f2f;
+}
+
+.photo-badge.demontage {
+  background: #2e7d32;
+}
+
+.photo-badge.retention {
+  background: #1976d2;
+}
+
+.photo-badge.espaces {
+  background: #558b2f;
+}
+
+    /* ===== SERVICES ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: 0.25s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .icon { font-size: 40px; margin-bottom: 10px; }
+
+    .card h3 {
+      color: #2e7d32;
+      margin: 8px 0 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ===== POURQUOI NOUS CHOISIR ===== */
+    .why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .why-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 35px 22px 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      position: relative;
+      transition: 0.25s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .why-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .why-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 15px;
+      color: #555;
+    }
+/* ===== BADGES PHOTOS ===== */
+.photo-card {
+  position: relative;
+}
+
+.photo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Couleurs par type */
+.photo-badge.abattage {
+  background: #d32f2f;
+}
+
+.photo-badge.demontage {
+  background: #2e7d32;
+}
+
+.photo-badge.retention {
+  background: #1976d2;
+}
+
+.photo-badge.espaces {
+  background: #558b2f;
+}
+/* ===== MENU NAVIGATION ===== */
+.menu {
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  color: #2e7d32;
+}
+
+.menu-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.menu-links a:hover {
+  color: #2e7d32;
+}
+
+
+/* Bouton devis */
+.devis-btn {
+  background: #2e7d32;
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+.devis-btn:hover {
+  background: #256b2a;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .menu-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .menu-links a {
+    margin-left: 0;
+  }
+}
+
+    /* ===== BANDEAUX COULEUR ===== */
+    .badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .badge-orange { background: #f57c00; } /* RAPIDE */
+    .badge-blue   { background: #1976d2; } /* SÉCURITÉ */
+    .badge-red    { background: #d32f2f; } /* URGENCE */
+
+    /* ===== MAP ===== */
+    .map-responsive {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 14px;
+    }
+
+    .map-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== CTA ===== */
+    .cta, .cta-google {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .cta a, .cta-google a {
+      display: inline-block;
+      margin: 10px;
+      background: #2e7d32;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* ===== BOUTON TÉLÉPHONE FLOTTANT ===== */
+    .call-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #d32f2f;
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 50%;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+
+    footer {
+      background: #1b1b1b;
+      color: #bbb;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 32px; }
+      header p { font-size: 18px; }
+      .cta a, .cta-google a {
+        display: block;
+        width: 92%;
+        margin: 12px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+<!-- MENU -->
+<nav class="menu">
+  <div class="menu-container">
+    <span class="logo">Paysage MS</span>
+
+    <div class="menu-links">
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/page%20pricipal.html">
+        Accueil
+      </a>
+
+      <!-- Onglet Nos services -->
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/nos-services.html">
+        Nos services
+      </a>
+
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/page%20devis.html.html"
+         class="devis-btn">
+        Devis
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+
+  <!-- BANDEAU URGENCE -->
+  <div class="urgence-bar">
+    🚨 Intervention d’urgence 24h/24 – 7j/7 • 📞 07 64 23 77 43
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Société Paysage MS</h1>
+    <p>Élagage • Abattage • Entretien d'espaces verts</p>
+  </header>
+
+  <!-- SERVICES -->
+  <section class="container">
+    <h2>Nos services</h2>
+    <div class="services">
+      <div class="card"><div class="icon">🌳</div><h3>Élagage</h3><p>Taille et entretien des arbres pour sécurité et esthétique.</p></div>
+      <div class="card"><div class="icon">🪓</div><h3>Abattage</h3><p>Abattage sécurisé d’arbres dangereux ou gênants.</p></div>
+      <div class="card"><div class="icon">🌿</div><h3>Espaces verts</h3><p>Tonte, taille, débroussaillage et entretien.</p></div>
+      <div class="card"><div class="icon">🚛</div><h3>Déchets verts</h3><p>Évacuation et broyage des déchets verts.</p></div>
+    </div>
+  </section>
+
+  
+<!-- PHOTOS INTERVENTIONS -->
+<section class="container">
+  <h2>📸 Nos interventions sur chantier</h2>
+  <p class="photos-subtitle">
+    Exemples d’interventions réalisées par Paysage MS
+  </p>
+
+  <div class="photos-grid">
+
+    <div class="photo-card">
+      <span class="photo-badge abattage">🪓 Elagage</span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_2311.jpg" alt="Abattage arbre">
+    </div>
+
+    <div class="photo-card">
+      <span class="photo-badge demontage">🌳 Démontage / Rétention </span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_2007.png" alt="">
+    </div>
+
+    <div class="photo-card">
+      <span class="photo-badge retention">🧵 Rétention / Elagage</span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_5514.jpg" alt="">
+    </div>
+
+    <div class="photo-card">
+      <span class="photo-badge abattage">🪓 Rognage de souche</span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_6698.jpg" alt="">
+    </div>
+
+    <div class="photo-card">
+      <span class="photo-badge retention">🌿 Tonte</span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_3122.jpg" alt="">
+    </div>
+<div class="photo-card">
+      <span class="photo-badge espaces">🌿 Espaces verts</span> 
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_1030.jpg" alt="">
+    </div>
+    <div class="photo-card">
+      <span class="photo-badge demontage">🌿Espaces verts </span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_5630.jpg" alt="">
+    </div>
+
+    <div class="photo-card">
+      <span class="photo-badge espaces">🌿 Espaces verts</span>
+      <img src="file:///C:/Users/paysa/OneDrive/Images/IMG_0006.jpg" alt="">
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+  <!-- POURQUOI -->
+  <section class="container">
+    <h2>Pourquoi nous choisir ?</h2>
+    <div class="why">
+
+      <div class="why-card">
+        <div class="badge badge-orange">RAPIDE</div>
+        <div class="why-icon">⚡</div>
+        <h3>Intervention rapide</h3>
+        <p>Déplacement rapide et rendez-vous adaptés à vos besoins.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="badge badge-blue">SÉCURITÉ</div>
+        <div class="why-icon">🛡️</div>
+        <h3>Travail sécurisé</h3>
+        <p>Techniques professionnelles, respect des règles de sécurité.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="badge badge-red">URGENCE 24H/24</div>
+        <div class="why-icon">📞</div>
+        <h3>Intervention de nuit</h3>
+        <p>Urgence tempête, arbre dangereux : intervention 24h/24 – 7j/7.</p>
+      </div>
+
+    </div>
+  </section>
+
+ <!-- MAP GOOGLE -->
+<section class="container">
+  <h2>📍 Localisation</h2>
+
+  <div class="map-responsive">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5306.900089490321!2d2.094851449779909!3d48.31342767995225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x598e5f43e23c0c9%3A0x59ee4b17e5f22592!2sPaysage%20ms!5e0!3m2!1sfr!2sfr!4v1769640624181!5m2!1sfr!2sfr"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+
+<!-- CTA MODERNE CONTACT -->
+<section class="cta-modern">
+  <h2>Contact & Avis clients</h2>
+  <p class="cta-subtitle">
+    Une question ? Un devis ? Votre avis compte pour nous.
+    Contactez Paysage MS ou laissez un avis Google.
+  </p>
+
+  <div class="cta-cards">
+
+    <a href="tel:0764237743" class="cta-card phone">
+      <span class="cta-icon">📞</span>
+      <h3>Appelez-nous</h3>
+      <p>07 64 23 77 43</p>
+      <span class="cta-action">Appel immédiat</span>
+    </a>
+
+    <a href="mailto:paysagems@gmail.com" class="cta-card mail">
+      <span class="cta-icon">✉️</span>
+      <h3>Email</h3>
+      <p>paysagems@gmail.com</p>
+      <span class="cta-action">Réponse rapide</span>
+    </a>
+
+    <a href="https://g.page/r/CZIl8uUXS-5ZEAE/review" target="_blank" class="cta-card avis">
+      <span class="cta-icon">⭐</span>
+      <h3>Avis Google</h3>
+      <p>Votre avis nous aide</p>
+      <span class="cta-action">Laisser un avis</span>
+    </a>
+
+  </div>
+</section>
+
+
+  <!-- BOUTON FLOTTANT -->
+  <a href="tel:0764237743" class="call-float">📞</a>
+
+  <footer>
+    © Société Paysage MS – Tous droits réservés
+  </footer>
+
+</body>
+</html>

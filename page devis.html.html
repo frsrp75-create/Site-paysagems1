@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demande de devis – Paysage MS</title>
+  <meta name="description" content="Demandez votre devis gratuit pour élagage, abattage, espaces verts. Paysage MS.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#f5f5f5;
+      color:#333;
+    }
+
+    /* NAV SIMPLE */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background:#fff;
+      border-bottom:1px solid #ddd;
+    }
+    .topbar .wrap{
+      max-width:1100px;
+      margin:auto;
+      padding:12px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .logo{
+      font-weight:bold;
+      color:#2e7d32;
+      font-size:20px;
+    }
+    .nav a{
+      text-decoration:none;
+      font-weight:bold;
+      color:#333;
+      padding:8px 14px;
+      border-radius:20px;
+    }
+    .nav a:hover{ background:#f0f0f0; }
+    .nav .active{
+      background:#2e7d32;
+      color:#fff;
+    }
+
+    /* HERO */
+    header{
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("../cta-cover.jpg");
+      background-size:cover;
+      background-position:center;
+      color:#fff;
+      padding:70px 20px;
+      text-align:center;
+    }
+    header h1{
+      margin:0 0 10px 0;
+      font-size:36px;
+    }
+    header p{
+      margin:0 auto;
+      max-width:900px;
+      font-size:18px;
+      line-height:1.6;
+      color:#f1f1f1;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      padding:0 20px;
+    }
+
+    /* INFOS CONTACT */
+    .contact-cards{
+      margin-top:-35px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:18px;
+    }
+    .ccard{
+      background:#fff;
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+    .ccard .title{
+      font-weight:bold;
+      margin-bottom:8px;
+      color:#2e7d32;
+      font-size:16px;
+    }
+    .ccard .line{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:#444;
+      line-height:1.4;
+    }
+    .ccard a{
+      color:#2e7d32;
+      text-decoration:none;
+      font-weight:bold;
+    }
+    /* ===== NOTE GOOGLE ===== */
+.google-rating{
+  background:#fff;
+  border-radius:16px;
+  padding:20px 24px;
+  max-width:420px;
+  margin:40px auto;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.rating-score{
+  font-size:42px;
+  font-weight:bold;
+  color:#222;
+  line-height:1;
+}
+
+.rating-stars{
+  font-size:28px;
+  color:#fbbc04; /* jaune Google */
+  margin:8px 0 6px;
+}
+
+.rating-text{
+  font-size:14px;
+  color:#555;
+  margin-bottom:12px;
+}
+
+.rating-link{
+  display:inline-block;
+  text-decoration:none;
+  font-weight:bold;
+  color:#2e7d32;
+  background:#f2faf2;
+  padding:10px 16px;
+  border-radius:20px;
+  transition:.2s;
+}
+
+.rating-link:hover{
+  background:#e6f6e6;
+}
+
+/* ===== HERO / COUVERTURE BONUS ===== */
+header{
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("nature-couverture.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* 🔥 parallax léger */
+  background-repeat: no-repeat;
+  color:#fff;
+  padding:110px 20px;
+  text-align:center;
+}
+
+/* Mobile : enlève parallax + image mobile */
+@media (max-width: 768px){
+  header{
+    background-attachment: scroll;
+    background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url("nature-couverture-mobile.jpg");
+    padding:80px 20px;
+  }
+}
+/* ===== BOUTON HERO ===== */
+.hero-actions{
+  margin-top:25px;
+}
+
+.hero-btn{
+  display:inline-block;
+  background:#2e7d32;
+  color:#fff;
+  padding:14px 30px;
+  border-radius:30px;
+  font-weight:bold;
+  text-decoration:none;
+  font-size:18px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.35);
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+.hero-btn:hover{
+  transform: translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.45);
+  opacity:.95;
+}
+/* ===== BADGES HERO ===== */
+.hero-badges{
+  margin-top:22px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.hero-badges span{
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding:8px 14px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:bold;
+  backdrop-filter: blur(4px);
+}
+header{
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("file:///C:/Users/paysa/OneDrive/Desktop/depositphotos_44061397-stock-photo-hazard-tree-felling.webp"); /* 🌿 IMAGE NATURE */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color:#fff;
+  padding:90px 20px;
+  text-align:center;
+}
+
+
+    /* FORM */
+    section{ padding:45px 0; }
+
+    .form-wrap{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .panel{
+      background:#fff;
+      border-radius:16px;
+      padding:22px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2{
+      margin:0 0 14px 0;
+      color:#2e7d32;
+      text-align:left;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:bold;
+      color:#444;
+      display:block;
+      margin:0 0 6px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      outline:none;
+      font-size:15px;
+      background:#fff;
+      box-sizing:border-box;
+    }
+
+    textarea{ min-height:120px; resize:vertical; }
+
+    .full{ grid-column: 1 / -1; }
+
+    .hint{
+      font-size:13px;
+      color:#666;
+      line-height:1.5;
+      margin-top:10px;
+    }
+
+    .btns{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding:12px 18px;
+      border-radius:30px;
+      font-weight:bold;
+      font-size:16px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .btn-send{ background:#2e7d32; color:#fff; }
+    .btn-call{ background:#d32f2f; color:#fff; }
+    .btn-avis{ background:#fff; color:#2e7d32; border:1px solid #dfe7df; }
+
+    .btn:hover{ opacity:.92; transform: translateY(-1px); transition:.2s; }
+
+    /* SIDE */
+    .side-title{ color:#2e7d32; font-weight:bold; margin:0 0 10px 0; }
+    .side-list{
+      margin:0;
+      padding-left:18px;
+      color:#555;
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    footer{
+      background:#1b1b1b;
+      color:#bbb;
+      text-align:center;
+      padding:12px;
+      font-size:13px;
+      margin-top:30px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px){
+      .form-wrap{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px){
+      header h1{ font-size:28px; }
+      header p{ font-size:16px; }
+      .grid{ grid-template-columns:1fr; }
+      .topbar .wrap{ flex-direction:column; align-items:flex-start; }
+      .nav{ width:100%; display:flex; gap:10px; flex-wrap:wrap; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="hero-badges">
+  <span>🚨 Intervention 24h/24</span>
+  <span>✅ Devis gratuit</span>
+  <span>🛡️ Sécurité & assurance</span>
+</div>
+
+
+ <!-- NAV -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo">Paysage MS</div>
+    <div class="nav">
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/page%20pricipal.html#services">Accueil</a>
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/nos-services.html" class="active">Nos service</a>
+      <a href="file:///C:/Users/paysa/OneDrive/Desktop/site%20paysagems/HTML/HTML/page%20devis.html.html" class="active">Devis</a>
+      
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- HERO -->
+  <header>
+    <h1>Demandez votre devis</h1>
+    <p>
+      Besoin de services professionnels pour l’élagage ou l’abattage d’un arbre ?
+      À la recherche d’un professionnel pour l’entretien de votre jardin ?
+      Notre entreprise de paysagisme <strong>Paysage MS</strong> est à votre service.
+    </p>
+  </header>
+
+  <div class="container">
+
+    <!-- INFOS -->
+    <div class="contact-cards">
+      <div class="ccard">
+        <div class="title">📍 Adresse</div>
+        <div class="line">1 rue Richelieu, 91660 Méréville</div>
+      </div>
+
+      <div class="ccard">
+        <div class="title">📞 Téléphone (24h/24)</div>
+        <div class="line"><a href="tel:0764237743">07 64 23 77 43</a></div>
+      </div>
+
+      <div class="ccard">
+        <div class="title">✉️ Email</div>
+        <div class="line"><a href="mailto:paysagems@gmail.com">paysagems@gmail.com</a></div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <section>
+      <div class="form-wrap">
+
+        <div class="panel">
+          <h2>Formulaire de devis</h2>
+
+          <form id="devisForm">
+            <div class="grid">
+              <div>
+                <label for="nom">Nom / Prénom *</label>
+                <input id="nom" name="nom" type="text" required placeholder="Ex : JACK S." />
+              </div>
+
+              <div>
+                <label for="tel">Téléphone *</label>
+                <input id="tel" name="tel" type="tel" required placeholder="Ex : 06 00 00 00 00" />
+              </div>
+
+              <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required placeholder="Ex : client@email.fr" />
+              </div>
+
+              <div>
+                <label for="ville">Ville *</label>
+                <input id="ville" name="ville" type="text" required placeholder="Ex : Méréville" />
+              </div>
+
+              <div class="full">
+                <label for="adresse">Adresse (optionnel)</label>
+                <input id="adresse" name="adresse" type="text" placeholder="Ex : 12 rue ...." />
+              </div>
+
+              <div>
+                <label for="service">Service demandé *</label>
+                <select id="service" name="service" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Élagage</option>
+                  <option>Abattage</option>
+                  <option>Démontage / Rétention</option>
+                  <option>Espaces verts</option>
+                  <option>Évacuation déchets verts</option>
+                  <option>Urgence / Tempête (24h/24)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="date">Date souhaitée *</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+
+              <div class="full">
+                <label for="message">Détails (optionnel)</label>
+                <textarea id="message" name="message" placeholder="Décrivez votre besoin : nombre d’arbres, hauteur, accès, urgence, photos, etc."></textarea>
+              </div>
+            </div>
+
+            <div class="btns">
+              <button type="submit" class="btn btn-send">✅ Envoyer la demande</button>
+              <a class="btn btn-call" href="tel:0764237743">📞 Appeler</a>
+              <a class="btn btn-avis" href="https://g.page/r/CZIl8uUXS-5ZEAE/review" target="_blank">⭐ Avis Google</a>
+            </div>
+
+            <div class="hint">
+              * Le bouton “Envoyer” ouvre votre application email avec votre demande déjà remplie.
+              (Aucun serveur nécessaire.)
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="side-title">✅ Ce que vous recevez</div>
+          <ul class="side-list">
+            <li>Réponse rapide</li>
+            <li>Devis clair et détaillé</li>
+            <li>Interventions sécurisées</li>
+            <li>Urgence possible 24h/24</li>
+          </ul>
+
+          <div style="height:14px"></div>
+
+          <div class="side-title">📌 Conseil</div>
+          <ul class="side-list">
+            <li>Ajoutez des photos du chantier si possible</li>
+            <li>Précisez l’accès (portail, étage, rue étroite…)</li>
+            <li>Indiquez si c’est urgent (tempête, arbre dangereux)</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </div>
+<div class="google-rating">
+  <div class="rating-score">4.7</div>
+
+  <div class="rating-stars">
+    ★ ★ ★ ★ ★
+  </div>
+
+  <div class="rating-text">
+    Note globale sur les avis clients sur notre fiche Google.
+  </div>
+
+  <a class="rating-link"
+     href="https://g.page/r/CZIl8uUXS-5ZEAE/review"
+     target="_blank">
+    Voir les avis Google
+  </a>
+</div>
+
+  <footer>
+    © Société Paysage MS – Tous droits réservés
+  </footer>
+
+  <script>
+    // Envoi par mailto (sans serveur)
+    document.getElementById("devisForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const tel = document.getElementById("tel").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const ville = document.getElementById("ville").value.trim();
+      const adresse = document.getElementById("adresse").value.trim();
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("Demande de devis - Paysage MS");
+      const body = encodeURIComponent(
+        "Bonjour Paysage MS,\n\n" +
+        "Je souhaite un devis.\n\n" +
+        "Nom/Prénom : " + nom + "\n" +
+        "Téléphone : " + tel + "\n" +
+        "Email : " + email + "\n" +
+        "Ville : " + ville + "\n" +
+        (adresse ? "Adresse : " + adresse + "\n" : "") +
+        "Service : " + service + "\n" +
+        "Date souhaitée : " + date + "\n\n" +
+        (message ? "Détails : " + message + "\n\n" : "") +
+        "Merci."
+      );
+
+      window.location.href = "mailto:paysagems@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+
+</body>
+</html>
